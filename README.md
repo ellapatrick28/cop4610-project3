@@ -26,29 +26,32 @@ The following table lists the work covered by this project and the contributors 
 
 ## File Listing
 
-| **File** | **Purpose** |
-|---|---|
-| `src/main.c` | Image startup, interactive prompt, and command dispatch |
-| `src/lexer.c`, `include/lexer.h` | Starter input and token-list interface with quoted strings and EOF handling |
-| `src/fat.c`, `include/fat.h` | Boot sector, FAT entries, cluster chains, and image I/O |
-| `src/directory.c` | Short names and directory lookup, insertion, and deletion |
-| `src/navigation.c` | Image information, directory navigation, and listing |
-| `src/file.c` | Open-file table, seek, read, and write |
-| `src/edit.c` | File and directory creation, movement, and removal |
-| `include/shell.h` | Shell state and command declarations |
-| `Makefile` | Builds `bin/filesys` |
-| `.gitignore` | Excludes build products and local disk images |
+| File | Purpose |
+| --- | --- |
+| `src/main.rs` | Startup, interactive prompt, and input loop |
+| `src/lexer.rs` | Tokenizes commands and double-quoted write strings |
+| `src/fat.rs` | Volume geometry, FAT entries, allocation, and image I/O |
+| `src/directory.rs` | Short names, directory traversal, and entry updates |
+| `src/shell.rs` | Command dispatch and implementations, working directory, and open files |
+| `Cargo.toml`, `Cargo.lock` | Cargo package configuration and lockfile |
+| `.gitignore` | Excludes Cargo build output and disk images |
 
 ## Build and Run
 
-From the project directory on linprog or another system with GCC and Make:
+From the project directory with Cargo and Rust 1.61 or newer:
 
-```bash
-make
-./bin/filesys /path/to/fat32.img
+```sh
+cargo build --locked --offline
+./target/debug/filesys /path/to/fat32.img
 ```
 
-If the course image is still compressed, extract it with `tar -xzf fat32.img.tar.gz`. The shell modifies the image passed on the command line. Use a writable copy for testing. Run `make clean` to remove build products.
+If the course image is still compressed, extract it with
+`tar -xzf fat32.img.tar.gz`. The shell modifies the image passed on the command
+line. Use a writable copy for testing. Run `cargo clean` to remove build products.
+
+## Extra Credit
+We completed this project in Rust to meet to project requirements
+
 
 ## Commands
 
