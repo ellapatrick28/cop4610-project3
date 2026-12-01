@@ -1,6 +1,6 @@
 # COP 4610 Project 3 · FAT32 File System Utility
 
-`filesys` is a C99 shell for browsing and modifying a FAT32 disk image. It opens the image directly in user space. It uses the standard C library and does not require root access.
+`filesys` is a C99 shell for browsing and modifying a FAT32 disk image. It opens the image directly in user space. It uses the standard Rust library and does not require root access.
 
 ## Group Members and Division of Labor
 
